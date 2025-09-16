@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratik Naik | Personal Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Dark & Minimalist Theme --- */
+        :root {
+            --page-bg: #121212;
+            --card-bg: #1E1E1E;
+            --primary-text: #F5F5F7;
+            --secondary-text: #A0A0A5;
+            --accent-color: #00A78E; /* Teal */
+            --hover-accent: #00C4A6;
+            --skill-bg: #2C2C2E;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--page-bg);
+            color: var(--primary-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Main Portfolio Card --- */
+        .portfolio-card {
+            display: flex;
+            flex-direction: column; /* Default: stack vertically for mobile */
+            align-items: center;
+            text-align: center;
+            background-color: var(--card-bg);
+            max-width: 900px;
+            width: 90%;
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #2D2D2F;
+        }
+
+        /* --- Profile Photo --- */
+        .profile-photo-placeholder {
+            width: 160px;
+            height: 160px;
+            background-color: var(--skill-bg);
+            border-radius: 24px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--secondary-text);
+            font-size: 3.5rem;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        
+        .profile-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 24px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* --- Text Content Styling --- */
+        .text-content {
+            max-width: 550px;
+            width: 100%;
+            display: flex; /* Added flex for desktop alignment */
+            flex-direction: column; /* Stack items inside text-content */
+            align-items: center; /* Center items on mobile */
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-text);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        p.bio {
+            font-size: 1.1rem;
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* --- Generic Section & Entry Styling --- */
+        .section {
+            margin-bottom: 2.5rem;
+            width: 100%;
+        }
+        .section-heading {
+            font-size: 1.5rem;
+            color: var(--primary-text);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .entry {
+            margin-bottom: 1.5rem;
+        }
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+        .entry-title {
+            font-size: 1.2rem;
+            color: var(--primary-text);
+            font-weight: 500;
+            margin: 0;
+        }
+        .entry-subtitle {
+            font-size: 1rem;
+            color: var(--secondary-text);
+            font-weight: 400;
+            margin: 0.1rem 0 0.5rem 0;
+        }
+        .entry-meta {
+            font-style: italic;
+        }
+        .entry ul, .projects-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+            color: var(--secondary-text);
+        }
+        .entry li, .projects-list li {
+            padding-left: 1.2rem;
+            position: relative;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+        .entry li::before, .projects-list li::before {
+            content: '•';
+            color: var(--accent-color);
+            font-weight: bold;
+            display: inline-block;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .entry li strong {
+            color: var(--primary-text);
+            font-weight: 500;
+        }
+
+        /* --- Competencies & Skills Tags --- */
+        .competencies-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+        .competency-tag {
+            background-color: var(--accent-color);
+            color: #000000;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            line-height: 1;
+            font-weight: 700;
+        }
+        .skills-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+        .skills-list li {
+            background-color: var(--skill-bg);
+            color: var(--primary-text);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* --- Email Link as a Button --- */
+        .email-link {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #FFFFFF;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+        .email-link:hover, .email-link:focus {
+            background-color: var(--hover-accent);
+        }
+
+        /* --- Responsive Design for Tablets/Desktops --- */
+        @media (min-width: 768px) {
+            .portfolio-card {
+                flex-direction: row;
+                text-align: left; /* Align text content to left */
+                align-items: flex-start; /* Align photo and text-content to top */
+                padding: 3rem;
+            }
+            .profile-photo-placeholder, .profile-photo {
+                margin-right: 3rem;
+                margin-bottom: 0;
+            }
+            .text-content {
+                align-items: flex-start; /* Align text-content's children to the left */
+            }
+            .competencies-list, .skills-list {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="portfolio-card">
+        <div class="profile-photo-placeholder">
+            PN
+        </div>
+
+        <div class="text-content">
+            <h1>Pratik Naik</h1>
+            <p class="bio">
+                A dedicated and detail-oriented professional with a passion for building elegant and efficient solutions. I specialize in bridging the gap between complex technical challenges and user-friendly design. My goal is to leverage my skills to create meaningful digital experiences and contribute to innovative projects. I am a lifelong learner, always eager to explore new technologies and improve my craft.
+            </p>
+
+            <div class="section">
+                <h2 class="section-heading">Education</h2>
+                <div class="entry">
+                    <h3 class="entry-title">Pace University</h3>
+                    <h4 class="entry-subtitle">Master of Science in Computer Science <span class="entry-meta">New York, NY</span></h4>
+                    <ul>
+                        <li><strong>GPA:</strong> 3.95 / 4.0</li>
+                        <li><strong>Dates:</strong> Fall 2024 - Present</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <h3 class="entry-title">University of Mumbai</h3>
+                    <h4 class="entry-subtitle">Bachelor of Engineering in Computer Engineering <span class="entry-meta">Mumbai, India</span></h4>
+                    <ul>
+                        <li><strong>CGPA:</strong> 7.85 / 10.0</li>
+                        <li><strong>Graduated:</strong> July 2023</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <h3 class="entry-title">Dr. D. Y. Patil Polytechnic</h3>
+                    <h4 class="entry-subtitle">Diploma in Computer Engineering <span class="entry-meta">Mumbai, India</span></h4>
+                    <ul>
+                        <li><strong>Grade:</strong> First Class</li>
+                        <li><strong>Graduated:</strong> June 2019</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading">Professional Experience</h2>
+                <div class="entry">
+                    <h3 class="entry-title">Ionio LLC</h3>
+                    <h4 class="entry-subtitle">Intern – Full Stack Development <span class="entry-meta">Mumbai, India | Aug 2023 – Jul 2024</span></h4>
+                    <ul>
+                        <li>Developed front-end with HTML, CSS, JavaScript, and managed back-end with PHP and PostgreSQL.</li>
+                        <li>Delivered 4 major projects on time and exceeded client expectations.</li>
+                        <li>Designed APIs for seamless front-end and back-end integration.</li>
+                    </ul>
+                </div>
+                <div class="entry">
+                    <h3 class="entry-title">Shah and Anchor Kutchhi Engineering College</h3>
+                    <h4 class="entry-subtitle">Summer Intern <span class="entry-meta">Mumbai, India | Jun 2021 – Aug 2021</span></h4>
+                    <ul>
+                        <li>Revamped a web app to enhance access management.</li>
+                        <li>Implemented secure authentication for teachers and admins.</li>
+                        <li>Managed a MySQL database with over 350 student and teacher records.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading">Academic Projects</h2>
+                <ul class="projects-list">
+                    <li>Real-Time Weapon Detection Using Convolutional Neural Network (CNN)</li>
+                    <li>Image Classification with CNNs</li>
+                    <li>Real Time ASL Interpreter using Computer Vision and Machine Learning</li>
+                    <li>Sentiment Analysis for Hinglish Text</li>
+                    <li>Diabetes Prediction using Support Vector Machine Learning Algorithm</li>
+                    <li>ADAM (Ailment Detection and Medicine Suggestion App)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading">Core Competencies</h2>
+                <div class="competencies-list">
+                    <span class="competency-tag">Deep Learning</span>
+                    <span class="competency-tag">Machine Learning</span>
+                    <span class="competency-tag">Artificial Intelligence</span>
+                    <span class="competency-tag">Data Analytics</span>
+                    <span class="competency-tag">Natural Language Processing</span>
+                    <span class="competency-tag">TensorFlow</span>
+                    <span class="competency-tag">Computer Vision</span>
+                    <span class="competency-tag">DBMS</span>
+                    <span class="competency-tag">Software Development</span>
+                    <span class="competency-tag">Programming (Python, C/C++, Java)</span>
+                    <span class="competency-tag">Full-Stack Development</span>
+                    <span class="competency-tag">Android</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-heading">Skills</h2>
+                <ul class="skills-list">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                    <li>UI/UX Design</li>
+                </ul>
+            </div>
+
+            <a href="mailto:pratiknaik212@gmail.com" class="email-link">Get In Touch</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
